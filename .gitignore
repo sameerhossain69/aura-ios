@@ -6,3 +6,9 @@ xcuserdata/
 .DS_Store
 AURA.xcodeproj/
 App/Info.plist
+out/
+ipa/
+result.xcresult/
+shots/
+*.log
+*.ipa
