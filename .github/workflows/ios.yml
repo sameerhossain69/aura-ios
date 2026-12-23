@@ -12,7 +12,7 @@ jobs:
 
   app:
     # Whichever kind of Mac is free first gives the answer.
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel, macos-15, macos-15-intel] } }
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     permissions: { contents: write }
