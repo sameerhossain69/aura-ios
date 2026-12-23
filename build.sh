@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
-# Builds AURA.ipa for a real iPhone, then uses the app on a simulated one. Runs on any Mac with Xcode and XcodeGen.
+# Builds AURA.ipa for a real iPhone, then uses the app on a simulated one. Runs on any Mac with Xcode.
 set -uo pipefail
+if ! command -v xcodegen >/dev/null; then
+  curl -sSL -o xcodegen.zip https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+  echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  xcodegen.zip" | shasum -a 256 -c || exit 1
+  mkdir -p tools && unzip -qo xcodegen.zip -d tools && PATH="$PWD/tools/xcodegen/bin:$PATH"
+fi
 xcodegen generate && xcodebuild -version || exit 1
 xcodebuild -project AURA.xcodeproj -scheme AURA -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath out CODE_SIGNING_ALLOWED=NO build > build.log 2>&1
 grep -E "error:|\*\* " build.log | sort -u

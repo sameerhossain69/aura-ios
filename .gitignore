@@ -12,3 +12,5 @@ result.xcresult/
 shots/
 *.log
 *.ipa
+tools/
+xcodegen.zip

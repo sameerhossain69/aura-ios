@@ -6,6 +6,5 @@ workflows:
     max_build_duration: 60
     environment: { xcode: latest }
     scripts:
-      - { name: Tools, script: brew install xcodegen }
       - { name: Build and test, script: ./build.sh }
     artifacts: [AURA.ipa, build.log, test.log, shots/**]
