@@ -10,9 +10,10 @@ public enum AiIntent {
     private static func read(_ o: [String: Any]) -> Intent {
         func str(_ k: String, _ from: [String: Any]? = nil) -> String? {
             let v = (from ?? o)[k]
-            let s = (v as? String)?.trimmed ?? (v as? NSNumber).map { CFGetTypeID($0) == CFBooleanGetTypeID() ? ($0.boolValue ? "true" : "false") : "\($0)" }
+            let s = (v as? String)?.trimmed ?? (v as? NSNumber).map { "\($0)" }
             return s.flatMap { $0.isEmpty || $0 == "null" ? nil : $0 }
         }
+        func flag(_ k: String) -> Bool { (o[k] as? Bool) ?? (str(k) == "true") }
         func day(_ k: String) -> Day? { str(k).flatMap { Day($0) } }
         func clock(_ k: String) -> Clock? { str(k).flatMap { Clock(String($0.prefix(5))) } }
         func ints(_ k: String) -> [Int] { ((o[k] as? [Any]) ?? []).compactMap { ($0 as? NSNumber)?.intValue ?? ($0 as? String).flatMap { Int($0) } }.filter { (0...525_600).contains($0) } }
@@ -27,7 +28,7 @@ public enum AiIntent {
             d.durationMinutes = str("durationMinutes").flatMap { Double($0) }.map { Int($0) }.flatMap { (1...10080).contains($0) ? $0 : nil }
             d.deadline = str("deadline").flatMap { Moment(String($0.prefix(16))) }; d.priority = str("priority").flatMap { Priority(code: $0) }
             d.category = str("category").map { String($0.prefix(40)) }; d.reminders = Array(ints("reminders").prefix(10)); d.notes = String((str("notes") ?? "").prefix(2000))
-            d.isEvent = str("isEvent") == "true"; d.isReminder = str("isReminder") == "true"; d.toCalendar = str("toCalendar") == "true"
+            d.isEvent = flag("isEvent"); d.isReminder = flag("isReminder"); d.toCalendar = flag("toCalendar")
             if let r = o["recurrence"] as? [String: Any], let f = str("frequency", r).flatMap({ Frequency(rawValue: $0.uppercased()) }) {
                 let days = ((r["days"] as? [Any]) ?? []).compactMap { ($0 as? String).flatMap(TextScanner.weekday) }
                 d.recurrence = Recurrence(f, interval: min(max(str("interval", r).flatMap { Double($0) }.map { Int($0) } ?? 1, 1), 366), days: f == .weekly ? Set(days) : [], until: str("until", r).flatMap { Day($0) })

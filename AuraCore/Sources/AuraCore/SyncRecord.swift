@@ -16,9 +16,9 @@ public enum Wire {
         func s(_ k: String) -> String? { f[k] as? String }
         func set<T>(_ k: String, _ p: WritableKeyPath<AuraTask, T>, _ make: (Any) -> T?) { if let x = f[k], let y = make(x) { t[keyPath: p] = y } }
         func opt<T>(_ k: String, _ p: WritableKeyPath<AuraTask, T?>, _ make: (Any) -> T?) { if let x = f[k] { t[keyPath: p] = x is NSNull ? nil : make(x) } }
-        func bool(_ x: Any) -> Bool? { (x as? NSNumber)?.boolValue }
+        func bool(_ x: Any) -> Bool? { x as? Bool ?? (x as? NSNumber)?.boolValue }
         set("title", \.title) { $0 as? String }; set("description", \.details) { $0 as? String }; set("category", \.category) { $0 as? String }; set("notes", \.notes) { $0 as? String }
-        opt("date", \.date) { ($0 as? String).flatMap { Day($0) } }; opt("startTime", \.startTime) { ($0 as? String).flatMap { Clock($0) } }; opt("durationMinutes", \.durationMinutes) { ($0 as? NSNumber)?.intValue }
+        opt("date", \.date) { ($0 as? String).flatMap { Day($0) } }; opt("startTime", \.startTime) { ($0 as? String).flatMap { Clock($0) } }; opt("durationMinutes", \.durationMinutes) { $0 as? Int ?? ($0 as? NSNumber)?.intValue }
         opt("deadline", \.deadline) { ($0 as? String).flatMap { Moment($0) } }; opt("completedAt", \.completedAt) { ($0 as? String).flatMap { Moment($0) } }; opt("doneThrough", \.doneThrough) { ($0 as? String).flatMap { Day($0) } }
         opt("remindersActiveFrom", \.remindersActiveFrom) { ($0 as? String).flatMap { Moment($0) } }
         set("priority", \.priority) { ($0 as? String).flatMap { Priority(code: $0) } }
@@ -35,12 +35,18 @@ public enum Wire {
     public static func completion(_ id: String, _ f: [String: Any]) -> Completion? {
         guard let task = f["taskUid"] as? String, let at = (f["at"] as? String).flatMap({ Moment($0) }) else { return nil }
         return Completion(id: id, taskId: task, occurrence: (f["occurrence"] as? String).flatMap { Day($0) }, title: f["title"] as? String ?? "", priority: (f["priority"] as? String).flatMap { Priority(code: $0) } ?? .medium,
-                          category: f["category"] as? String ?? "General", at: at, onTime: (f["onTime"] as? NSNumber)?.boolValue ?? true, previousDoneThrough: (f["previousDoneThrough"] as? String).flatMap { Day($0) })
+                          category: f["category"] as? String ?? "General", at: at, onTime: f["onTime"] as? Bool ?? true, previousDoneThrough: (f["previousDoneThrough"] as? String).flatMap { Day($0) })
     }
 
     /// Only what changed since the last sync is sent, so an edit here can't undo a different edit made elsewhere.
     public static func changed(_ now: [String: Any], since old: [String: Any]?) -> [String: Any] {
         guard let old else { return now }
-        return now.filter { k, v in !(old[k].map { ($0 as AnyObject).isEqual(v as AnyObject) } ?? false) }
+        return now.filter { k, v in old[k].map { plain($0) != plain(v) } ?? true }
+    }
+    /// JSON values read back from disk have other Swift types than fresh ones, so they are compared by meaning.
+    private static func plain(_ v: Any) -> String {
+        if v is NSNull { return "null" }
+        if let s = v as? String { return "s" + s }
+        return (v as? NSNumber).map { "n\($0.doubleValue)" } ?? "\(v)"
     }
 }

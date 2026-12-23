@@ -4,8 +4,7 @@ permissions: { contents: read }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   logic:
-    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
-    runs-on: ${{ matrix.mac }}
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
