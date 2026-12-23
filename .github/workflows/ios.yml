@@ -9,3 +9,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: swift --version && swift test --package-path AuraCore 2>&1 | tee test.log | grep -vE "passed|started" ; exit ${PIPESTATUS[0]}
+
+  app:
+    runs-on: macos-15
+    timeout-minutes: 60
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen >/dev/null && xcodegen generate && xcodebuild -version
+      - name: Build for a real iPhone
+        run: |
+          set -o pipefail
+          xcodebuild -project AURA.xcodeproj -scheme AURA -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath out CODE_SIGNING_ALLOWED=NO build 2>&1 | tee build.log | grep -E "error:|\*\* " || true
+          grep -q "BUILD SUCCEEDED" build.log
+          mkdir -p ipa/Payload && cp -r out/Build/Products/Release-iphoneos/AURA.app ipa/Payload/ && (cd ipa && zip -qry ../AURA.ipa Payload)
+      - name: Use it on a simulated iPhone
+        run: |
+          D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=[x for r,l in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS' in r for x in l];print(([x for x in d if x['name']=='iPhone 15 Pro'] or [x for x in d if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']])[-1]['udid'])")
+          xcrun simctl boot $D; xcrun simctl bootstatus $D
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          xcodebuild -project AURA.xcodeproj -scheme AURA -destination "id=$D" -derivedDataPath out -resultBundlePath result test 2>&1 | tee test.log | grep -E "error:|passed|failed|\*\* " || true
+          xcrun xcresulttool export attachments --path result.xcresult --output-path shots 2>/dev/null || xcrun xcresulttool export attachments --path result --output-path shots || true
+          grep -q "TEST SUCCEEDED" test.log
+      - name: Save the app and screenshots to a branch
+        if: always()
+        env: { TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir site; cp AURA.ipa site/ || true; cp -r shots site/ || true; cp -r AURA.xcodeproj site/ || true; echo "$GITHUB_SHA" > site/commit.txt; cd site && git init -q -b build-output
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Build ${GITHUB_SHA::7}" && git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}" build-output
