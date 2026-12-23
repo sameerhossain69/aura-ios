@@ -1,0 +1,11 @@
+name: AURA for iPhone
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: read }
+concurrency: { group: ios, cancel-in-progress: true }
+jobs:
+  logic:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift --version && swift test --package-path AuraCore 2>&1 | tee test.log | grep -vE "passed|started" ; exit ${PIPESTATUS[0]}
