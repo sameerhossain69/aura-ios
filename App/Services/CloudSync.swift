@@ -114,6 +114,8 @@ final class CloudSync {
             let fields = x["fields"] as? [String: Any] ?? [:]
             guard let mine else {
                 let n = Record(uid: uid, kind: kind, data: jsonData(fields), changedAt: 0); n.shadow = n.data
+                // Deleted here while it was being sent for the first time, so the server has to hear that too.
+                if sent[uid] != nil { n.gone = true; n.changedAt = Int(Date.now.timeIntervalSince1970 * 1000) }
                 store.context.insert(n); continue
             }
             // Someone edited it after it was deleted here, so it is back.
