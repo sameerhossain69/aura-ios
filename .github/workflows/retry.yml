@@ -1,0 +1,15 @@
+name: Try again when no Mac was free
+on: { workflow_run: { workflows: ["AURA for iPhone"], types: [completed] } }
+permissions: { actions: write }
+jobs:
+  again:
+    # GitHub cancels a job that waited 15 minutes for a machine. A real build error is left alone.
+    if: github.event.workflow_run.run_attempt < 12
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", RUN: "repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}" }
+    steps:
+      - run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ios.yml/runs?branch=main&per_page=1" --jq '.workflow_runs[0].id')
+          ran=$(gh api "$RUN/jobs" --jq '[.jobs[]|select((.name|startswith("app")) and .runner_id != 0 and .runner_id != null)]|length')
+          echo "Macs that started: $ran"
+          if [ "$ran" = 0 ] && [ "$newest" = "${{ github.event.workflow_run.id }}" ]; then gh api -X POST "$RUN/rerun-failed-jobs"; fi
