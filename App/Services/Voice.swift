@@ -30,7 +30,7 @@ final class Voice: NSObject, AVSpeechSynthesizerDelegate {
         stopEngine()
         do {
             let s = AVAudioSession.sharedInstance()
-            try s.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker, .allowBluetooth])
+            try s.setCategory(.playAndRecord, mode: .measurement, options: [.duckOthers, .defaultToSpeaker, .allowBluetoothHFP])
             try s.setActive(true, options: .notifyOthersOnDeactivation)
             let r = SFSpeechAudioBufferRecognitionRequest(); r.shouldReportPartialResults = true; r.taskHint = .dictation
             // Kept on the iPhone whenever this iPhone can do it.

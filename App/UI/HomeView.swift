@@ -13,7 +13,10 @@ struct HomeView: View {
             .task(id: model.settings.asked) { await check() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in Task { await check() } }
     }
-    private func check() async { off = model.settings.asked && [.denied, .notDetermined].contains(await model.reminders.allowed()) && !ProcessInfo.processInfo.arguments.contains("-uitest") }
+    private func check() async {
+        let allowed = await model.reminders.allowed()
+        off = model.settings.asked && [.denied, .notDetermined].contains(allowed) && !ProcessInfo.processInfo.arguments.contains("-uitest")
+    }
 
     private func page(_ now: Moment) -> some View {
         let all = model.all, today = now.day, next = Schedule.next(all, now)
