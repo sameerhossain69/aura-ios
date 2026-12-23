@@ -216,7 +216,7 @@ final class TextScanner {
     }
 
     static func minutes(_ n: String, _ unit: String) -> Int {
-        let per = ["m": 1.0, "h": 60, "d": 1440][String(unit.lowercased().prefix(1))] ?? 10080
+        let per = (["m": 1, "h": 60, "d": 1440] as [String: Double])[String(unit.lowercased().prefix(1))] ?? 10080
         return Int(min(Double(n)! * per, 5_000_000))
     }
     static func weekday(_ s: String) -> Weekday? { s.count >= 3 ? Weekday.allCases.first { $0.name.hasPrefix(s.prefix(3).uppercased()) } : nil }
