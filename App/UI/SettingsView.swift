@@ -101,6 +101,7 @@ private struct AccountSection: View {
     @State private var recovery: String?
     @State private var code: String?
     @State private var devices: [CloudSync.Device] = []
+    @State private var deleting = false
 
     var body: some View {
         let sync = model.sync
@@ -118,6 +119,10 @@ private struct AccountSection: View {
                     HStack { Text(d.name + (d.current ? " (this one)" : "")).font(t, .item); Spacer(); if !d.current { Button("Sign out") { run { try await sync.remove(d); devices = try await sync.devices() } }.font(t, .section).foregroundStyle(t.danger) } }.frame(minHeight: 40)
                 }
                 Button("Sign out of this iPhone") { Task { await sync.signOut() } }.font(t, .section).foregroundStyle(t.danger).frame(minHeight: 44)
+                Button("Delete the shared account") { deleting = true }.font(t, .section).foregroundStyle(t.danger).frame(minHeight: 44)
+                    .confirmationDialog("Delete the shared account?", isPresented: $deleting, titleVisibility: .visible) {
+                        Button("Delete the account", role: .destructive) { run { try await sync.deleteAccount() } }
+                    } message: { Text("The copy of your tasks on the backend is deleted for good, and every phone is signed out. Each phone keeps its own tasks.") }
             } else {
                 Text("Optional. Link this iPhone to your AURA backend to share tasks with your Android phone and to ask free-form questions.").font(t, .body).foregroundStyle(t.muted)
                 Flow { ForEach(["Link", "Create", "Recover"], id: \.self) { w in Pill(["Link": "I have a code", "Create": "New account", "Recover": "Recovery key"][w]!, way == w) { way = w; secret = "" } } }
