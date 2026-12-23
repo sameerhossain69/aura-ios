@@ -4,14 +4,17 @@ permissions: { contents: read }
 concurrency: { group: ios, cancel-in-progress: true }
 jobs:
   logic:
-    runs-on: macos-15
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: swift --version && swift test --package-path AuraCore 2>&1 | tee test.log | grep -vE "passed|started" ; exit ${PIPESTATUS[0]}
 
   app:
-    runs-on: macos-15
+    # Whichever kind of Mac is free first gives the answer.
+    strategy: { fail-fast: false, matrix: { mac: [macos-26, macos-26-intel] } }
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 60
     permissions: { contents: write }
     steps:
