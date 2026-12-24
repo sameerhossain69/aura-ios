@@ -1,0 +1,589 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild -project AURA.xcodeproj -scheme AURA -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath out CODE_SIGNING_ALLOWED=NO build
+
+Build settings from command line:
+    CODE_SIGNING_ALLOWED = NO
+    SDKROOT = iphoneos26.5
+
+Resolve Package Graph
+2026-12-24 00:51:07.449 xcodebuild[1228:7495]  IDEDownloadableMetalToolchainCoordinator: Failed to remount the Metal Toolchain: Mount failed because of dissent: Mount is still un use. Reason: a device is (already) in use (kDAReturnBusy)
+
+
+Resolved source packages:
+  AuraCore: /Users/runner/work/aura-ios/aura-ios/AuraCore
+
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (3 targets)
+    Target 'AURA' in project 'AURA'
+        ➜ Explicit dependency on target 'AuraCore' in project 'AuraCore'
+    Target 'AuraCore' in project 'AuraCore'
+        ➜ Explicit dependency on target 'AuraCore' in project 'AuraCore'
+    Target 'AuraCore' in project 'AuraCore' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --print-asset-tag-combinations --output-format xml1 /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+ExecuteExternalTool /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool --version --output-format xml1
+
+Build description signature: b30d7086c3cecc99bd99fd84e3c2f6a0
+Build description path: /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/XCBuildData/b30d7086c3cecc99bd99fd84e3c2f6a0.xcbuilddata
+ClangStatCache /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -o /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Products
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Products
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA-9f27688002f512b2ced1666385298933-VFS-iphoneos/all-product-headers.yaml
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA-9f27688002f512b2ced1666385298933-VFS-iphoneos/all-product-headers.yaml
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks
+
+CreateBuildDirectory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-create-build-directory /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_const_extract_protocols.json (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftConstValuesFileList (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.LinkFileList (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-OutputFileMap.json (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.modulemap (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.modulemap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyStaticMetadataFileList (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyMetadataFileList (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_const_extract_protocols.json (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/AuraCore.modulemap /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.modulemap (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.modulemap /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftConstValuesFileList (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.LinkFileList (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.LinkFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-OutputFileMap.json (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyStaticMetadataFileList (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyMetadataFileList (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-project-headers.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-project-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-own-target-headers.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-generated-files.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-generated-files.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-target-headers.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-non-framework-target-headers.hmap (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    write-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-non-framework-target-headers.hmap
+
+MkDir /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /bin/mkdir -p /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+SwiftDriver AuraCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AuraCore -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -package-name auracore -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_const_extract_protocols.json -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj -no-emit-module-separately-wmo
+
+SwiftDriver\ Compilation AuraCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AuraCore -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -package-name auracore -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_const_extract_protocols.json -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftShims-7ENFQLMZCVON981I1042JY80C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_float-9I0NF5OOSYAJGXNEEHTCRTZHJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdarg-15VSQ2Q95A6U9BY4F3DZAL3FW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_SwiftConcurrencyShims-8R63QS5YYM4HS25E3JI3SIOEZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_AvailabilityInternal-8O8KZPRD5B27LGKVEGH9UMALQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stddef-1GUHL376WXTD2ZZQIJCERGSQK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdbool-DM4H7G4AVXBZZULPR91U4RCB4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrcheck-4DY3GSD6NL865NZPP13Y6NWRY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrauth-EE7E6TLM9YAW1P1JYT8EXHPHS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation1-29F2P694QESCE39JBEWGXSY68.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_limits-AYKC1UF9C21GPMZOPSME8R8JN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation2-438ZV2NBTJD1UB2H5U8L6IQWO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/sys_types-2US28VBCRLEDAQ21O3WMRKGE5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdint-BIWWB0RYGV1EM0DHUO4YK4XQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation3-1UHNZ45N3ZIBH50BPIPDUEFXL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_inttypes-30JG8SKAV0HTHDQMTBQWEC1B8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Darwin-5INIHJOWDWRFUUGGZSXXU9NJF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ObjectiveC-9PBYEAQ0AGHB0VGBPAAZWEIGB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_object-5Z2H6ON6R5P9SCZ6QP8KDWFVS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_workgroup-9AH2QZ4QRMLJ6TR1RI319KDLS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Dispatch-5T8JZN8A07JLFT1IJEZIAQRBY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/XPC-1QKTK0LWVF5RJ4UQ9E8L3GG35.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreFoundation-BU8QYSH102E3YQALEU542RJ3Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Security-1V2CMN7914RGK6PC4UN4HERXQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CFNetwork-C8FA8EJ5S9RK2YOGL1DUK2GNE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Foundation-2YOZJ5HLIOBCTX5F60U8QBEAO.pcm
+
+SwiftCompile normal arm64 Compiling\ AiIntent.swift,\ Assistant.swift,\ CommandParser.swift,\ Intent.swift,\ Model.swift,\ Phrases.swift,\ Planner.swift,\ Recurrence.swift,\ Rx.swift,\ Schedule.swift,\ SyncRecord.swift,\ TextScanner.swift,\ Time.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/AiIntent.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Assistant.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/CommandParser.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Intent.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Model.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Phrases.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Planner.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Recurrence.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Rx.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Schedule.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/SyncRecord.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/TextScanner.swift /Users/runner/work/aura-ios/aura-ios/AuraCore/Sources/AuraCore/Time.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation2-438ZV2NBTJD1UB2H5U8L6IQWO.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrcheck-4DY3GSD6NL865NZPP13Y6NWRY.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreFoundation-BU8QYSH102E3YQALEU542RJ3Q.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Security-1V2CMN7914RGK6PC4UN4HERXQ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Dispatch-5T8JZN8A07JLFT1IJEZIAQRBY.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftShims-7ENFQLMZCVON981I1042JY80C.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CFNetwork-C8FA8EJ5S9RK2YOGL1DUK2GNE.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ObjectiveC-9PBYEAQ0AGHB0VGBPAAZWEIGB.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdint-BIWWB0RYGV1EM0DHUO4YK4XQ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdarg-15VSQ2Q95A6U9BY4F3DZAL3FW.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation1-29F2P694QESCE39JBEWGXSY68.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/XPC-1QKTK0LWVF5RJ4UQ9E8L3GG35.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_limits-AYKC1UF9C21GPMZOPSME8R8JN.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_workgroup-9AH2QZ4QRMLJ6TR1RI319KDLS.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_AvailabilityInternal-8O8KZPRD5B27LGKVEGH9UMALQ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_object-5Z2H6ON6R5P9SCZ6QP8KDWFVS.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_SwiftConcurrencyShims-8R63QS5YYM4HS25E3JI3SIOEZ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Foundation-2YOZJ5HLIOBCTX5F60U8QBEAO.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdbool-DM4H7G4AVXBZZULPR91U4RCB4.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_float-9I0NF5OOSYAJGXNEEHTCRTZHJ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation3-1UHNZ45N3ZIBH50BPIPDUEFXL.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_inttypes-30JG8SKAV0HTHDQMTBQWEC1B8.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/sys_types-2US28VBCRLEDAQ21O3WMRKGE5.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stddef-1GUHL376WXTD2ZZQIJCERGSQK.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrauth-EE7E6TLM9YAW1P1JYT8EXHPHS.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Darwin-5INIHJOWDWRFUUGGZSXXU9NJF.pcm /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-dependencies-1.json (in target 'AuraCore' from project 'AuraCore')
+
+CompileSwift normal arm64 (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    
+
+SwiftDriverJobDiscovery normal arm64 Compiling AiIntent.swift, Assistant.swift, CommandParser.swift, Intent.swift, Model.swift, Phrases.swift, Planner.swift, Recurrence.swift, Rx.swift, Schedule.swift, SyncRecord.swift, TextScanner.swift, Time.swift (in target 'AuraCore' from project 'AuraCore')
+
+SwiftDriver\ Compilation\ Requirements AuraCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AuraCore -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList -DSWIFT_PACKAGE -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -Isystem /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/usr/lib -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -F /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -package-name auracore -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_const_extract_protocols.json -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/DerivedSources -Xcc -DSWIFT_PACKAGE -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios/AURA.xcodeproj -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/AuraCore-Swift.h /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-Swift.h (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-Swift.h -o /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/GeneratedModuleMaps-iphoneos/AuraCore-Swift.h
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.abi.json (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.abi.json /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftdoc (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftdoc /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftsourceinfo (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -strip-unsigned-binaries -strip-deterministic -strip-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftsourceinfo /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.o normal (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -r -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -F/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/Library/Frameworks -iframework /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk/Developer/Library/Frameworks -filelist /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-linker-args.resp -o /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.o
+
+MkDir /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/unthinned (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /bin/mkdir -p /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/unthinned
+
+MkDir /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /bin/mkdir -p /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned
+
+GenerateAssetSymbols /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets --compile /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_dependencies --output-partial-info-plist /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos --bundle-identifier com.sameerhossain.aura --generate-swift-asset-symbol-extensions NO --generate-swift-asset-symbols /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols.swift --generate-objc-asset-symbols /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols.h --generate-asset-symbol-index /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/* com.apple.actool.compilation-results */
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols-Index.plist
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols.h
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols.swift
+
+
+CompileAssetCatalogVariant thinned /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/actool /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets --compile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned --output-format human-readable-text --notices --warnings --export-dependency-info /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_dependencies_thinned --output-partial-info-plist /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist_thinned --app-icon AppIcon --compress-pngs --enable-on-demand-resources YES --development-region en --target-device iphone --target-device ipad --minimum-deployment-target 17.0 --platform iphoneos
+/* com.apple.actool.compilation-results */
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist_thinned
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned/AppIcon60x60@2x.png
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned/AppIcon76x76@2x~ipad.png
+/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned/Assets.car
+
+
+SwiftDriver AURA normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-SwiftDriver -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AURA -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-generated-files.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-own-target-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA-9f27688002f512b2ced1666385298933-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-project-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios -no-emit-module-separately-wmo
+
+ExtractAppIntentsMetadata (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name AuraCore --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier auracore.AuraCore --output /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.appintents --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.o --dependency-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore_dependency_info.dat --stringsdata-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftFileList --metadata-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/AuraCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 00:52:02.039 appintentsmetadataprocessor[2240:11949] Starting appintentsmetadataprocessor export
+2026-12-24 00:52:02.134 appintentsmetadataprocessor[2240:11949] Extracted no relevant App Intents symbols, skipping writing output
+
+RegisterExecutionPolicyException /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.o (in target 'AuraCore' from project 'AuraCore')
+    cd /Users/runner/work/aura-ios/aura-ios/AuraCore
+    builtin-RegisterExecutionPolicyException /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.o
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Sora-Regular.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Sora-Regular.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Sora-Regular.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Sora-SemiBold.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Sora-SemiBold.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Sora-SemiBold.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/PrivacyInfo.xcprivacy /Users/runner/work/aura-ios/aura-ios/App/Resources/PrivacyInfo.xcprivacy (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/PrivacyInfo.xcprivacy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Newsreader-Regular.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Newsreader-Regular.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Newsreader-Regular.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Figtree-SemiBold.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-SemiBold.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-SemiBold.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Figtree-Regular.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-Regular.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-Regular.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+CpResource /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Figtree-Medium.ttf /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-Medium.ttf (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/runner/work/aura-ios/aura-ios/App/Resources/Fonts/Figtree-Medium.ttf /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+SwiftDriver\ Compilation AURA normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-Swift-Compilation -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AURA -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-generated-files.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-own-target-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA-9f27688002f512b2ced1666385298933-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-project-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios -no-emit-module-separately-wmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdarg-CVDI6VO2FLOICPLPA21I32WZQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrauth-BP7EPBM7511AG1WB1EWR2NDB0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdbool-2SRD8ZCZXO78SUXBM0YPVF7W3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_AvailabilityInternal-340DDSV8HF13PBPP4K2DTISF7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftShims-DJWNRJ2QXYMOP6IKFFT468Y4U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrcheck-3WCG9478773OR59C28SVAAYRR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_float-6GLHTN8AHWL5F6NWM81AJZOII.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/DeveloperToolsSupport-HAWUPD4LXGG8V8OEE74RKF55.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stddef-AUPQ7HD85YBL6TB7C2OMEXNAK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_SwiftConcurrencyShims-4P1LGWRUSN3P8AMKLUMB55R0Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation1-7Z0AF92GRJ2I9P2I1GLVXKB25.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation2-7S0T0AFEMMDBMA6RPDO631JKY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_limits-AA2KZOC5XT5DCENF4HE613LC2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdint-CMVZM15BMWJN4CZ3OUWKYUA1M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_tgmath-3MKHQASL0VEC2RCRHT8HQDQD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/sys_types-EJW1OO6JBS5MQO50OKLZPXI6Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation3-C4DSEYIMWWEDTV6SFNMTOL0A4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdatomic-8A0EYHV2CHU3HGJGMHZMW8ZRQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_intrinsics-6PEMQOEGVPLVJATUY5AYTR4W5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_inttypes-1ZFRRR7BIVCPGYZGV1RA31XYO.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Darwin-CTWRGVVT9DDXHUXGQJS273HX5.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/simd-DHPQMS3407NECKSAOSV03BUL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ObjectiveC-EL7T07AX4P6G7OG8E4XAOXUYV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/MachO-AT47HO5JHR4K7GCCPZ6MITX53.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_object-CJC9TKXFGNHFY58JL2QG942K4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_workgroup-62G271O8F5WFTVE0WEL8XK2JX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Dispatch-A6J3NLOEKI68F5HIJY944XO6N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/dnssd-2ZSXT71SMEEPEUWHLLSNFJ92Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreFoundation-BUQYNFVQKHUE5UCPSLZXSO50L.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/XPC-2PPYNIH8Y9NJA9UULQ9WHJF54.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os-4OGV0DRW569LXO7SRPZ2SI4S0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreGraphics-4BO1MCWUHLVZLI28HY8Q9XONR.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CFNetwork-BQBBZMOBEBS6H038PU4BRVN2J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AddressBook-F48ZIK5479ZK2CH0C8P29535.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreAudioTypes-4C0KDJ9WTJY3GOPLXGSUD4C8C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ImageIO-782G1T3ISE55KHIAHDFO34OQ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreText-61EAFM1PGD8OXLA25FPUSI65G.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreAudio-8258KB9TMQXD6SBX8254DEI82.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Security-6WKSV77R3OZEVVMCX0F0BT22M.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Spatial-5U7M8OQQ2CONZH83G9WMFGW6Z.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Foundation-DJGRB1JESYQ2UYEEZDB6GATYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UniformTypeIdentifiers-2Y7LFROGW5G4HMLQI0VERKB16.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/DataDetection-8R92BB7MC019NEOV6N5WXUR9C.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/OSLog-67JDL9Z6EYQ2OMHRI1YECJXI1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/BackgroundTasks-85Q0P4NA8ZGN09PXCJY8RWXM1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/IOSurface-4YENMU1W5ION2QRESUL1E9ZOA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Symbols-EBAM903YU345I2JJGVMRPCBYP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UserNotifications-79A1XZFML0JD2A9R468PATJL2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UIUtilities-ADX4XFYBO9JAQNPCIZQP0X2HS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/FileProvider-TH1CJQ8OT10AM81A7LBQ12EL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreData-5U4PB9F2VEL5ABV6SUVJ11YO4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreTransferable-88K0SU0NHI9CI0YM875VMNPOF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_LocationEssentials-6DCUA2XFW01K4XGV0CRZCU891.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Network-4RUV2LE1CPBRN8CWD2CLZDV9U.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreMIDI-EI4YU9ME8TQ1TPBDN7KYGZOBV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreLocation-52V7Y747BTL7NNO3EOFJMZI2T.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Accessibility-3D2SUCMMCQJUXCUT89B3T7DNV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/EventKit-3HYB053WW4CSXL4OEFYCIVRM8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AudioToolbox-GEETEOO1QVSSOLPQB2S3UYWT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVRouting-2RFLXHYBEBNY06HDC3WNWAJ4P.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Metal-EXK255OGVFAJ5D8MF39CVEQZT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/OpenGLES-EQNL19ZZW7XAHT3YAWIU5XU3E.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreVideo-9N6A5ED934T1XHU2P4XYUYOM0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreMedia-56X70Q42QEFUT5L7H781EZL2N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/QuartzCore-2NSXLAUI7V8ZIASXSV3ONJQOM.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreImage-A50BK5E5IV9PFOCAZTORSPWQ2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftUICore-4H63VIIHXUWO8JV01L9UGS5EW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UIKit-AZ21PECF7JGUJIB611Q7DIMJW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVFAudio-6IP9GCB56TBQPND1D9R1FJ9WG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/MediaToolbox-O8G61KHOIW2ODMLNW9JAGW24.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVFoundation-ENQ1RE2GOC8L98CYM8VIE71QK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Speech-E8OD8YDOTMSZ149BJSBOMOKZE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftUI-5WHG4CDCD39E2VLOOCC23F75O.pcm
+
+SwiftCompile normal arm64 Compiling\ AuraApp.swift,\ CalendarView.swift,\ Chat.swift,\ ChatView.swift,\ CloudSync.swift,\ EditView.swift,\ HomeView.swift,\ InsightsView.swift,\ Parts.swift,\ PhoneCalendar.swift,\ Reminders.swift,\ RootView.swift,\ Settings.swift,\ SettingsView.swift,\ Store.swift,\ TasksView.swift,\ Theme.swift,\ Voice.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/aura-ios/aura-ios/App/AuraApp.swift /Users/runner/work/aura-ios/aura-ios/App/UI/CalendarView.swift /Users/runner/work/aura-ios/aura-ios/App/Services/Chat.swift /Users/runner/work/aura-ios/aura-ios/App/UI/ChatView.swift /Users/runner/work/aura-ios/aura-ios/App/Services/CloudSync.swift /Users/runner/work/aura-ios/aura-ios/App/UI/EditView.swift /Users/runner/work/aura-ios/aura-ios/App/UI/HomeView.swift /Users/runner/work/aura-ios/aura-ios/App/UI/InsightsView.swift /Users/runner/work/aura-ios/aura-ios/App/UI/Parts.swift /Users/runner/work/aura-ios/aura-ios/App/Services/PhoneCalendar.swift /Users/runner/work/aura-ios/aura-ios/App/Services/Reminders.swift /Users/runner/work/aura-ios/aura-ios/App/UI/RootView.swift /Users/runner/work/aura-ios/aura-ios/App/Data/Settings.swift /Users/runner/work/aura-ios/aura-ios/App/UI/SettingsView.swift /Users/runner/work/aura-ios/aura-ios/App/Data/Store.swift /Users/runner/work/aura-ios/aura-ios/App/UI/TasksView.swift /Users/runner/work/aura-ios/aura-ios/App/UI/Theme.swift /Users/runner/work/aura-ios/aura-ios/App/Services/Voice.swift /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/GeneratedAssetSymbols.swift /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Swift.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/FileProvider.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Network.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Distributed.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUICore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreLocation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/QuartzCore.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/OSLog.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Darwin.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreTransferable.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Synchronization.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFoundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DataDetection.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Observation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreImage.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/XPC.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AuraCore.swiftmodule/arm64-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMIDI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/DeveloperToolsSupport.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreVideo.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UIKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AVFAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreAudio.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Concurrency.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Dispatch.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Symbols.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation3.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/os.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Combine.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/ObjectiveC.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/System.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreGraphics.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_Builtin_float.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreText.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/AudioToolbox.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation1.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/simd.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Metal.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/CoreMedia.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_SwiftData_SwiftUI.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Foundation.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Accessibility.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/EventKit.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/SwiftData.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Spatial.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_DarwinFoundation2.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/Speech.swiftmodule/arm64e-apple-ios.swiftmodule /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos/prebuilt-modules/26.5/_StringProcessing.swiftmodule/arm64e-apple-ios.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreFoundation-BUQYNFVQKHUE5UCPSLZXSO50L.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreGraphics-4BO1MCWUHLVZLI28HY8Q9XONR.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreLocation-52V7Y747BTL7NNO3EOFJMZI2T.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stddef-AUPQ7HD85YBL6TB7C2OMEXNAK.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVFAudio-6IP9GCB56TBQPND1D9R1FJ9WG.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/MediaToolbox-O8G61KHOIW2ODMLNW9JAGW24.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/dnssd-2ZSXT71SMEEPEUWHLLSNFJ92Q.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreMIDI-EI4YU9ME8TQ1TPBDN7KYGZOBV.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/DataDetection-8R92BB7MC019NEOV6N5WXUR9C.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AddressBook-F48ZIK5479ZK2CH0C8P29535.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreText-61EAFM1PGD8OXLA25FPUSI65G.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrcheck-3WCG9478773OR59C28SVAAYRR.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Speech-E8OD8YDOTMSZ149BJSBOMOKZE.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/XPC-2PPYNIH8Y9NJA9UULQ9WHJF54.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/QuartzCore-2NSXLAUI7V8ZIASXSV3ONJQOM.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Symbols-EBAM903YU345I2JJGVMRPCBYP.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/EventKit-3HYB053WW4CSXL4OEFYCIVRM8.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_object-CJC9TKXFGNHFY58JL2QG942K4.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ObjectiveC-EL7T07AX4P6G7OG8E4XAOXUYV.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_inttypes-1ZFRRR7BIVCPGYZGV1RA31XYO.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreTransferable-88K0SU0NHI9CI0YM875VMNPOF.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftUI-5WHG4CDCD39E2VLOOCC23F75O.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_float-6GLHTN8AHWL5F6NWM81AJZOII.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Accessibility-3D2SUCMMCQJUXCUT89B3T7DNV.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Darwin-CTWRGVVT9DDXHUXGQJS273HX5.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/sys_types-EJW1OO6JBS5MQO50OKLZPXI6Q.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_limits-AA2KZOC5XT5DCENF4HE613LC2.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreImage-A50BK5E5IV9PFOCAZTORSPWQ2.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os-4OGV0DRW569LXO7SRPZ2SI4S0.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreData-5U4PB9F2VEL5ABV6SUVJ11YO4.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVRouting-2RFLXHYBEBNY06HDC3WNWAJ4P.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdbool-2SRD8ZCZXO78SUXBM0YPVF7W3.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/os_workgroup-62G271O8F5WFTVE0WEL8XK2JX.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/simd-DHPQMS3407NECKSAOSV03BUL.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Foundation-DJGRB1JESYQ2UYEEZDB6GATYE.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UIUtilities-ADX4XFYBO9JAQNPCIZQP0X2HS.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdint-CMVZM15BMWJN4CZ3OUWKYUA1M.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Network-4RUV2LE1CPBRN8CWD2CLZDV9U.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreMedia-56X70Q42QEFUT5L7H781EZL2N.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation1-7Z0AF92GRJ2I9P2I1GLVXKB25.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/DeveloperToolsSupport-HAWUPD4LXGG8V8OEE74RKF55.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/OSLog-67JDL9Z6EYQ2OMHRI1YECJXI1.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Metal-EXK255OGVFAJ5D8MF39CVEQZT.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_intrinsics-6PEMQOEGVPLVJATUY5AYTR4W5.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/BackgroundTasks-85Q0P4NA8ZGN09PXCJY8RWXM1.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftUICore-4H63VIIHXUWO8JV01L9UGS5EW.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UserNotifications-79A1XZFML0JD2A9R468PATJL2.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/SwiftShims-DJWNRJ2QXYMOP6IKFFT468Y4U.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CFNetwork-BQBBZMOBEBS6H038PU4BRVN2J.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Security-6WKSV77R3OZEVVMCX0F0BT22M.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ImageIO-782G1T3ISE55KHIAHDFO34OQ4.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/OpenGLES-EQNL19ZZW7XAHT3YAWIU5XU3E.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation3-C4DSEYIMWWEDTV6SFNMTOL0A4.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_LocationEssentials-6DCUA2XFW01K4XGV0CRZCU891.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/IOSurface-4YENMU1W5ION2QRESUL1E9ZOA.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_AvailabilityInternal-340DDSV8HF13PBPP4K2DTISF7.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Dispatch-A6J3NLOEKI68F5HIJY944XO6N.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Spatial-5U7M8OQQ2CONZH83G9WMFGW6Z.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdarg-CVDI6VO2FLOICPLPA21I32WZQ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UIKit-AZ21PECF7JGUJIB611Q7DIMJW.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreAudio-8258KB9TMQXD6SBX8254DEI82.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreAudioTypes-4C0KDJ9WTJY3GOPLXGSUD4C8C.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_tgmath-3MKHQASL0VEC2RCRHT8HQDQD2.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/CoreVideo-9N6A5ED934T1XHU2P4XYUYOM0.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/FileProvider-TH1CJQ8OT10AM81A7LBQ12EL.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/ptrauth-BP7EPBM7511AG1WB1EWR2NDB0.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_SwiftConcurrencyShims-4P1LGWRUSN3P8AMKLUMB55R0Z.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AVFoundation-ENQ1RE2GOC8L98CYM8VIE71QK.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/MachO-AT47HO5JHR4K7GCCPZ6MITX53.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_Builtin_stdatomic-8A0EYHV2CHU3HGJGMHZMW8ZRQ.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/_DarwinFoundation2-7S0T0AFEMMDBMA6RPDO631JKY.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/UniformTypeIdentifiers-2Y7LFROGW5G4HMLQI0VERKB16.pcm /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/AudioToolbox-GEETEOO1QVSSOLPQB2S3UYWT.pcm /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-dependencies-1.json (in target 'AURA' from project 'AURA')
+CompileSwift normal arm64 (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    
+/Users/runner/work/aura-ios/aura-ios/App/UI/CalendarView.swift:18:37: warning: backward matching of the unlabeled trailing closure is deprecated; label the argument with 'trailing' to suppress this warning
+            ScreenTitle("Calendar") { IconButton("plus", "Add on \(Phrases.date(day))") { nav.sheet = .new(day) } }
+                                  ~ ^
+                                  , trailing:                                                                      )
+/Users/runner/work/aura-ios/aura-ios/App/UI/Parts.swift:9:5: note: 'init(_:back:trailing:)' declared here
+    init(_ text: String, back: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) { self.text = text; self.back = back; self.trailing = trailing() }
+    ^
+/Users/runner/work/aura-ios/aura-ios/App/UI/TasksView.swift:18:34: warning: backward matching of the unlabeled trailing closure is deprecated; label the argument with 'trailing' to suppress this warning
+            ScreenTitle("Tasks") { IconButton("plus", "Add a task") { nav.sheet = .new(nil) } }
+                               ~ ^
+                               , trailing:                                                     )
+/Users/runner/work/aura-ios/aura-ios/App/UI/Parts.swift:9:5: note: 'init(_:back:trailing:)' declared here
+    init(_ text: String, back: (() -> Void)? = nil, @ViewBuilder trailing: () -> Trailing = { EmptyView() }) { self.text = text; self.back = back; self.trailing = trailing() }
+    ^
+
+LinkAssetCatalog /Users/runner/work/aura-ios/aura-ios/App/Resources/Assets.xcassets (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-linkAssetCatalog --thinned /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/thinned --thinned-dependencies /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_dependencies_thinned --thinned-info-plist-content /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist_thinned --unthinned /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_output/unthinned --unthinned-dependencies /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_dependencies_unthinned --unthinned-info-plist-content /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist_unthinned --output /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app --plist-output /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist
+note: Emplaced /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AppIcon76x76@2x~ipad.png (in target 'AURA' from project 'AURA')
+note: Emplaced /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AppIcon60x60@2x.png (in target 'AURA' from project 'AURA')
+note: Emplaced /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Assets.car (in target 'AURA' from project 'AURA')
+
+ProcessInfoPlistFile /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Info.plist /Users/runner/work/aura-ios/aura-ios/App/Info.plist (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-infoPlistUtility /Users/runner/work/aura-ios/aura-ios/App/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/PkgInfo -expandbuildsettings -format binary -platform iphoneos -additionalcontentfile /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/assetcatalog_generated_info.plist -requiredArchitecture arm64 -o /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Info.plist
+
+SwiftDriverJobDiscovery normal arm64 Compiling AuraApp.swift, CalendarView.swift, Chat.swift, ChatView.swift, CloudSync.swift, EditView.swift, HomeView.swift, InsightsView.swift, Parts.swift, PhoneCalendar.swift, Reminders.swift, RootView.swift, Settings.swift, SettingsView.swift, Store.swift, TasksView.swift, Theme.swift, Voice.swift, GeneratedAssetSymbols.swift (in target 'AURA' from project 'AURA')
+
+SwiftDriver\ Compilation\ Requirements AURA normal arm64 com.apple.xcode.tools.swift.compiler (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name AURA -O -whole-module-optimization @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -target arm64-apple-ios17.0 -g -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -Xfrontend -serialize-debugging-options -swift-version 5 -I /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks -F /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -c -num-threads 4 -Xcc -ivfsstatcache -Xcc /Users/runner/work/aura-ios/aura-ios/out/SDKStatCaches.noindex/iphoneos26.5-23F81a-ee66e23052a0157c865c76b268046726.sdkstatcache -output-file-map /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-OutputFileMap.json -use-frontend-parseable-output -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex -serialize-diagnostics -emit-dependencies -emit-module -emit-module-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule -validate-clang-modules-once -clang-build-session-file /Users/runner/work/aura-ios/aura-ios/out/ModuleCache.noindex/Session.modulevalidation -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/swift-overrides.hmap -emit-const-values -Xfrontend -const-gather-protocols-file -Xfrontend /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-generated-files.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-own-target-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA-9f27688002f512b2ced1666385298933-VFS-iphoneos/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA-project-headers.hmap -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/include -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources -emit-objc-header -emit-objc-header-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-Swift.h -working-directory /Users/runner/work/aura-ios/aura-ios -no-emit-module-separately-wmo
+
+SwiftMergeGeneratedHeaders /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/AURA-Swift.h /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-Swift.h (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-Swift.h -o /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/DerivedSources/AURA-Swift.h
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.swiftdoc /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftdoc (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftdoc /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.swiftdoc
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.abi.json /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.abi.json (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.abi.json /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.abi.json
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/arm64-apple-ios.swiftmodule
+
+Copy /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftsourceinfo (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftsourceinfo /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.swiftmodule/Project/arm64-apple-ios.swiftsourceinfo
+
+Ld /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA normal (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-ios17.0 -isysroot /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk -Os -L/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -L/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -F/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/EagerLinkingTBDs/Release-iphoneos -F/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/PackageFrameworks -F/Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos -filelist /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.LinkFileList -Xlinker -rpath -Xlinker /usr/lib/swift -Xlinker -rpath -Xlinker @executable_path/Frameworks -Xlinker -dead_strip -Xlinker -object_path_lto -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_lto.o -Xlinker -dependency_info -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/iphoneos -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.swiftmodule @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA-linker-args.resp -Wl,-no_warn_duplicate_libraries -o /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA -Xlinker -add_ast_path -Xlinker /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore.swiftmodule @/Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AuraCore.build/Release-iphoneos/AuraCore.build/Objects-normal/arm64/AuraCore-linker-args.resp
+
+CopySwiftLibs /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-swiftStdLibTool --copy --verbose --scan-executable /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA --scan-folder /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Frameworks --scan-folder /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/PlugIns --scan-folder /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/SystemExtensions --scan-folder /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Extensions --platform iphoneos --toolchain /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os --back-deploy-swift-span
+Ignoring --strip-bitcode because --sign was not passed
+
+ExtractAppIntentsMetadata (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name AURA --sdk-root /Applications/Xcode_26.6.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk --xcode-version 17F113 --platform-family iOS --deployment-target 17.0 --bundle-identifier com.sameerhossain.aura --output /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app --target-triple arm64-apple-ios17.0 --binary-file /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA --dependency-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA_dependency_info.dat --stringsdata-file /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftFileList --metadata-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyMetadataFileList --static-metadata-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyStaticMetadataFileList --swift-const-vals-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/Objects-normal/arm64/AURA.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --validate-assistant-intents --no-app-shortcuts-localization
+2026-12-24 00:52:43.712 appintentsmetadataprocessor[3532:15465] Starting appintentsmetadataprocessor export
+2026-12-24 00:52:43.716 appintentsmetadataprocessor[3532:15465] warning: Metadata extraction skipped. No AppIntents.framework dependency found.
+
+GenerateDSYMFile /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app.dSYM /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/dsymutil /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/AURA -o /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app.dSYM
+
+AppIntentsSSUTraining (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /Applications/Xcode_26.6.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Info.plist --temp-dir-path /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/ssu --bundle-id com.sameerhossain.aura --product-path /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app --extracted-metadata-path /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Metadata.appintents --metadata-file-list /Users/runner/work/aura-ios/aura-ios/out/Build/Intermediates.noindex/AURA.build/Release-iphoneos/AURA.build/AURA.DependencyMetadataFileList --source-file /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app/Info.plist --archive-ssu-assets
+2026-12-24 00:52:43.774 appintentsnltrainingprocessor[3534:15467] Parsing options for appintentsnltrainingprocessor
+2026-12-24 00:52:43.776 appintentsnltrainingprocessor[3534:15467] Starting AppIntents SSU YAML Generation
+2026-12-24 00:52:43.784 appintentsnltrainingprocessor[3534:15467] No AppShortcuts found - Skipping.
+
+RegisterExecutionPolicyException /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-RegisterExecutionPolicyException /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+Validate /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    builtin-validationUtility /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app -shallow-bundle -infoplist-subpath Info.plist
+warning: All interface orientations must be supported unless the app requires full screen. (in target 'AURA' from project 'AURA')
+
+Touch /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app (in target 'AURA' from project 'AURA')
+    cd /Users/runner/work/aura-ios/aura-ios
+    /usr/bin/touch -c /Users/runner/work/aura-ios/aura-ios/out/Build/Products/Release-iphoneos/AURA.app
+
+** BUILD SUCCEEDED **
+
