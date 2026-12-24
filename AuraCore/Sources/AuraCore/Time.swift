@@ -9,7 +9,7 @@ public enum Weekday: Int, CaseIterable, Comparable, Sendable {
     public static func < (a: Weekday, b: Weekday) -> Bool { a.rawValue < b.rawValue }
 }
 
-let monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+public let monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 public struct Day: Hashable, Comparable, CustomStringConvertible, Sendable {
     /// Days since 1 January 1970.

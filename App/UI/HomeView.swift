@@ -70,7 +70,7 @@ struct HomeView: View {
         }.scrollIndicators(.hidden)
     }
 
-    private func monthName(_ d: Day) -> String { Calendar(identifier: .gregorian).monthSymbols[d.month - 1] }
+    private func monthName(_ d: Day) -> String { monthNames[d.month - 1] }
     private func notice(_ a: String, _ b: String) -> some View { VStack(alignment: .leading, spacing: 4) { Text(a).font(t, .section).foregroundStyle(t.danger); Text(b).font(t, .body).foregroundStyle(t.muted) }.panel(t).padding(.top, 14) }
     private func tile(_ n: Int, _ label: String, _ c: Color, _ go: @escaping () -> Void) -> some View {
         Button(action: go) {

@@ -15,7 +15,13 @@ D=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=[x fo
 xcrun simctl boot "$D"; xcrun simctl bootstatus "$D"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 rm -rf result.xcresult shots
+# Another phone to sync with. The simulator is told to trust its certificate; the app has no exception for it.
+printf '[req]\ndistinguished_name=d\nx509_extensions=e\nprompt=no\n[d]\nCN=localhost\n[e]\nbasicConstraints=critical,CA:TRUE\nsubjectAltName=DNS:localhost\nextendedKeyUsage=serverAuth\n' > tls.cnf
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -config tls.cnf -keyout tls.key -out tls.crt 2>/dev/null
+xcrun simctl keychain "$D" add-root-cert tls.crt
+python3 UITests/other_phone.py tls.crt tls.key > sync.log 2>&1 & other=$!
 xcodebuild -project AURA.xcodeproj -scheme AURA -destination "id=$D" -derivedDataPath out -resultBundlePath result.xcresult test > test.log 2>&1
 grep -E "error:|passed|failed|\*\* " test.log
+kill $other
 xcrun xcresulttool export attachments --path result.xcresult --output-path shots
 grep -q "TEST SUCCEEDED" test.log

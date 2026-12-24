@@ -10,7 +10,7 @@ struct CalendarView: View {
     @Environment(Nav.self) private var nav
     @State private var span = "Month"
     @State private var day = Moment.now().day
-    private let months = Calendar(identifier: .gregorian).monthSymbols
+    private let months = monthNames
 
     var body: some View {
         let now = Moment.now(), today = now.day, all = model.all

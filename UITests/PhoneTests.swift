@@ -9,7 +9,8 @@ final class PhoneTests: XCTestCase {
     private func see(_ s: String, _ time: Double = 15, line: UInt = #line) { XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch.waitForExistence(timeout: time), "didn't see: \(s)", line: line) }
     private func tap(_ s: String, line: UInt = #line) { let b = app.buttons.matching(NSPredicate(format: "label == %@", s)).allElementsBoundByIndex.last ?? app.buttons[s]; XCTAssertTrue(b.waitForExistence(timeout: 15), "no button: \(s)", line: line); b.tap() }
     private func say(_ s: String) {
-        let f = app.descendants(matching: .any).matching(identifier: "ask").allElementsBoundByIndex.last!
+        // The home screen's box is still there behind the chat, so take the one a finger can reach.
+        let f = app.descendants(matching: .any).matching(identifier: "ask").allElementsBoundByIndex.last { $0.isHittable }!
         f.tap(); f.typeText(s); tap("Send")
     }
     private func shot(_ name: String) { Thread.sleep(forTimeInterval: 0.8); let a = XCTAttachment(screenshot: app.screenshot()); a.name = name; a.lifetime = .keepAlways; add(a) }
@@ -23,6 +24,26 @@ final class PhoneTests: XCTestCase {
         say("What do I have tomorrow?"); see("You have 1 item tomorrow")
         say("What is the capital of France?"); see("AI backend")
         say("Cancel study marketing"); see("This deletes it"); tap("Delete"); see("is cancelled")
+    }
+
+    func testSyncWithAnotherPhone() {
+        open(); let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        say("Add typed on iPhone tomorrow"); see("Shall I save it?"); tap("Save"); see("tomorrow"); tap("Back")
+        tap("Settings"); see("Morning briefing")
+        func down(_ b: XCUIElement) { for _ in 0..<12 where !(b.exists && b.isHittable) { app.swipeUp(velocity: 700) }; XCTAssertTrue(b.isHittable, "can't reach \(b)") }
+        down(app.buttons["New account"]); tap("New account")
+        let address = app.textFields["Server address"], secret = app.secureTextFields.firstMatch
+        down(address); address.tap(); address.typeText("https://localhost:8787\n"); down(secret); secret.tap(); secret.typeText("owner-token\n")
+        if board.buttons["Not Now"].waitForExistence(timeout: 3) { board.buttons["Not Now"].tap() }
+        down(app.buttons["Connect"]); tap("Connect"); see("TEST-RECOVERY-KEY"); tap("I've written it down"); see("In sync"); see("OnePlus"); shot("sync")
+        tap("Sync now"); Thread.sleep(forTimeInterval: 3); tap("Back")
+        // Made on Android, and renamed on Android.
+        app.buttons["tab-Tasks"].tap(); see("Waits on Android"); tap("Tomorrow"); see("Renamed on Android"); shot("sync-tasks")
+        // Ticked here, which makes the other phone delete it.
+        tap("Today"); tap("Mark Waits on Android as done"); Thread.sleep(forTimeInterval: 6)
+        app.buttons["tab-Today"].tap(); tap("Settings"); down(app.buttons["Sync now"]); tap("Sync now"); see("In sync")
+        down(app.buttons["Delete the shared account"]); tap("Delete the shared account"); app.buttons["Delete the account"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["I have a code"].waitForExistence(timeout: 15), "still signed in")
     }
 
     func testScreens() {
