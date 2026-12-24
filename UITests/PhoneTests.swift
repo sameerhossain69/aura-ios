@@ -35,7 +35,7 @@ final class PhoneTests: XCTestCase {
         let address = app.textFields["Server address"], secret = app.secureTextFields.firstMatch
         down(address); address.tap(); address.typeText("https://localhost:8787\n"); down(secret); secret.tap(); secret.typeText("owner-token\n")
         if board.buttons["Not Now"].waitForExistence(timeout: 3) { board.buttons["Not Now"].tap() }
-        down(app.buttons["Connect"]); tap("Connect"); see("TEST-RECOVERY-KEY"); tap("I've written it down"); see("In sync"); see("OnePlus"); shot("sync")
+        down(app.buttons["Connect"]); tap("Connect"); see("TEST-RECOVERY-KEY", 45); tap("I've written it down"); see("In sync"); see("OnePlus"); shot("sync")
         tap("Sync now"); Thread.sleep(forTimeInterval: 3); tap("Back")
         // Made on Android, and renamed on Android.
         app.buttons["tab-Tasks"].tap(); see("Waits on Android"); tap("Tomorrow"); see("Renamed on Android"); shot("sync-tasks")

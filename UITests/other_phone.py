@@ -40,9 +40,20 @@ class Server(http.server.BaseHTTPRequestHandler):
         page = [shape(r) for r in rows.values() if r["seq"] > b["cursor"] or r["uid"] in sent]
         self.answer(200, dict(records=page, cursor=seq, more=False)); android()
     do_GET = do_POST = do_DELETE = handle_any
+    protocol_version = "HTTP/1.1"
     def log_message(self, *a): pass
 
 change("android-task-1", "task", clock(), dict(title="Waits on Android", description="", date=time.strftime("%Y-%m-%d"), startTime=None, durationMinutes=None, deadline=None, priority="HIGH", category="Study", reminders="", completed=False,
     completedAt=None, recurrence=None, doneThrough=None, excludedDates="", notes="", isEvent=False, syncToCalendar=False, remindersActiveFrom=None))
-s = http.server.ThreadingHTTPServer(("127.0.0.1", 8787), Server)
-x = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); x.load_cert_chain(sys.argv[1], sys.argv[2]); s.socket = x.wrap_socket(s.socket, server_side=True); s.serve_forever()
+class Secure(http.server.ThreadingHTTPServer):
+    # The TLS greeting happens in each connection's own thread, so one slow connection can't hold up the rest.
+    def finish_request(self, request, address):
+        try: c = tls.wrap_socket(request, server_side=True)
+        except OSError as e: return print("greeting failed:", e, flush=True)
+        print("connected", time.strftime("%H:%M:%S"), flush=True)
+        try: self.RequestHandlerClass(c, address, self)
+        except OSError as e: print("dropped:", e, flush=True)
+        finally:
+            try: c.close()
+            except OSError: pass
+tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); tls.load_cert_chain(sys.argv[1], sys.argv[2]); Secure(("127.0.0.1", 8787), Server).serve_forever()

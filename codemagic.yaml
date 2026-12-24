@@ -3,8 +3,8 @@ workflows:
   iphone:
     name: AURA for iPhone
     instance_type: mac_mini_m2
-    max_build_duration: 60
+    max_build_duration: 90
     environment: { xcode: latest }
     scripts:
       - { name: Build and test, script: ./build.sh }
-    artifacts: [AURA.ipa, build.log, test.log, sync.log, shots/**]
+    artifacts: [AURA.ipa, build.log, test.log, again.log, sync.log, shots/**]

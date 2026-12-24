@@ -16,12 +16,18 @@ xcrun simctl boot "$D"; xcrun simctl bootstatus "$D"
 defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
 rm -rf result.xcresult shots
 # Another phone to sync with. The simulator is told to trust its certificate; the app has no exception for it.
-printf '[req]\ndistinguished_name=d\nx509_extensions=e\nprompt=no\n[d]\nCN=localhost\n[e]\nbasicConstraints=critical,CA:TRUE\nsubjectAltName=DNS:localhost\nextendedKeyUsage=serverAuth\n' > tls.cnf
-openssl req -x509 -newkey rsa:2048 -nodes -days 30 -config tls.cnf -keyout tls.key -out tls.crt 2>/dev/null
-xcrun simctl keychain "$D" add-root-cert tls.crt
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "/CN=AURA test" -keyout tls.ca.key -out tls.ca 2>/dev/null
+openssl req -newkey rsa:2048 -nodes -subj /CN=localhost -keyout tls.key -out tls.csr 2>/dev/null
+printf 'subjectAltName=DNS:localhost\nextendedKeyUsage=serverAuth\nbasicConstraints=CA:FALSE\n' > tls.ext
+openssl x509 -req -in tls.csr -CA tls.ca -CAkey tls.ca.key -CAcreateserial -days 30 -extfile tls.ext -out tls.crt 2>/dev/null
+xcrun simctl keychain "$D" add-root-cert tls.ca
 python3 UITests/other_phone.py tls.crt tls.key > sync.log 2>&1 & other=$!
 xcodebuild -project AURA.xcodeproj -scheme AURA -destination "id=$D" -derivedDataPath out -resultBundlePath result.xcresult test > test.log 2>&1
 grep -E "error:|passed|failed|\*\* " test.log
+# Reminders matter most, so that test runs three more times.
+xcodebuild -project AURA.xcodeproj -scheme AURA -destination "id=$D" -derivedDataPath out -only-testing:AURAUITests/PhoneTests/testReminderRingsWithTheAppClosed -test-iterations 3 test > again.log 2>&1
+grep -E "error:|Test Case.*(passed|failed)" again.log
 kill $other
+xcrun simctl spawn "$D" log show --last 60m --style compact --predicate 'process == "AURA" AND (subsystem == "com.apple.CFNetwork" OR subsystem == "com.apple.network" OR category == "UserNotifications")' 2>/dev/null | grep -iE "error|trust|tls|fail|timed|notification" | tail -400 >> sync.log
 xcrun xcresulttool export attachments --path result.xcresult --output-path shots
-grep -q "TEST SUCCEEDED" test.log
+grep -q "TEST SUCCEEDED" test.log && grep -q "TEST SUCCEEDED" again.log

@@ -50,15 +50,23 @@ final class Reminders: NSObject, UNUserNotificationCenterDelegate {
             // Only today's evening is known well enough to say what was finished.
             if let t = settings.evening, day.at(t) > now { want.append(request("b|e|\(day)", briefing("Wrapping up", k == 0 ? Planner.eveningSummary(tasks, store.completions, day.at(t)) : "Open AURA to see what's left from today."), day.at(t))) }
         }
-        let waiting = await center.pendingNotificationRequests().map(\.identifier)
+        let waiting = await center.pendingNotificationRequests().map(\.identifier), wanted = Set(want.map(\.identifier))
         let open = Set(tasks.filter { !$0.completed }.map(\.id))
         let stale = waiting.filter { id in
             // Snoozed and test ones stay, unless their task is finished or gone.
             if id.hasPrefix("s|") { return !open.contains(String(id.dropFirst(2).split(separator: "@")[0])) }
-            return !id.hasPrefix("t|")
+            // iOS removes in the background, even after a newer request with the same name was added. So one that is
+            // still wanted is never removed; adding it again replaces it.
+            return !id.hasPrefix("t|") && !wanted.contains(id)
         }
-        center.removePendingNotificationRequests(withIdentifiers: stale)
-        for r in want { try? await center.add(r) }
+        if !stale.isEmpty { center.removePendingNotificationRequests(withIdentifiers: stale) }
+        // Look again afterwards, because a reminder that silently isn't there is the worst thing this app could do.
+        var missing = want
+        for _ in 0..<3 where !missing.isEmpty {
+            for r in missing { try? await center.add(r) }
+            let there = Set(await center.pendingNotificationRequests().map(\.identifier)), soon = Moment.now()
+            missing = want.filter { r in !there.contains(r.identifier) && ((r.trigger as? UNCalendarNotificationTrigger)?.nextTriggerDate()).map { Moment($0) > soon } ?? false }
+        }
     }
 
     private func upcoming(_ tasks: [AuraTask], _ now: Moment) -> [DueReminder] {
